@@ -9,9 +9,35 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600&family=Noto+Sans+JP:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=2.1">
+    <link rel="stylesheet" href="style.css?v=2.2">
+    <link rel="stylesheet" href="fx.css?v=1.0">
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 </head>
 <body>
+
+<!-- PRELOADER -->
+<div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+        <span class="preloader-brand">✦ Rayhand<span>.</span></span>
+        <div class="preloader-bar"><span id="preloaderFill"></span></div>
+        <span class="preloader-count" id="preloaderCount">000</span>
+    </div>
+</div>
+
+<!-- AMBIENT BACKGROUND -->
+<div class="fx-bg" aria-hidden="true">
+    <div class="aurora a1"></div>
+    <div class="aurora a2"></div>
+    <div class="aurora a3"></div>
+    <canvas id="fxCanvas"></canvas>
+</div>
+
+<!-- SCROLL PROGRESS + CURSOR -->
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"><span class="cursor-label" id="cursorLabel">view</span></div>
 
 <!-- NAVBAR -->
 <nav class="navbar" id="navbar">
@@ -77,7 +103,8 @@
                 <div class="online-dot"></div>
             </div>
             <div class="bio-info">
-                <div class="bio-name">Rayhand <span>N. U. Wumu</span></div>
+                <h1 class="bio-name">Rayhand <span>N. U. Wumu</span></h1>
+                <div class="bio-role" aria-live="polite"><span class="role-prefix">&gt;</span><span id="roleText">Software Engineer</span><span class="caret" aria-hidden="true"></span></div>
                 <div class="bio-desc" data-i18n="bio"></div>
             </div>
             <div class="social-row">
@@ -90,6 +117,11 @@
                 <a href="https://wa.me/628971614687" target="_blank" class="social-btn">
                     <i class="fa-brands fa-whatsapp"></i> WhatsApp
                 </a>
+            </div>
+            <div class="stats-row">
+                <div class="stat"><span class="stat-num" data-count="11">11</span><span class="stat-label" data-i18n="stat_projects">Projects</span></div>
+                <div class="stat"><span class="stat-num" data-count="6">6</span><span class="stat-label" data-i18n="stat_langs">Languages</span></div>
+                <div class="stat"><span class="stat-num" data-count="8">8</span><span class="stat-label" data-i18n="stat_art">Artworks</span></div>
             </div>
             <div class="skills-section">
                 <div class="skills-group">
@@ -166,6 +198,18 @@
         </div>
     </div>
 
+    </div>
+
+    <!-- TECH MARQUEE -->
+    <div class="marquee" aria-label="Tech stack">
+        <div class="marquee-track">
+            <div class="marquee-group">
+                <span class="marquee-item">Rust</span><span class="marquee-item">Tauri</span><span class="marquee-item">JavaScript</span><span class="marquee-item">Node.js</span><span class="marquee-item">Python</span><span class="marquee-item">OpenCV</span><span class="marquee-item">MediaPipe</span><span class="marquee-item">React</span><span class="marquee-item">Preact</span><span class="marquee-item">Supabase</span><span class="marquee-item">WebSockets</span><span class="marquee-item">C/C++</span><span class="marquee-item">Java</span><span class="marquee-item">Bash</span><span class="marquee-item">MySQL</span><span class="marquee-item">Linux</span>
+            </div>
+            <div class="marquee-group" aria-hidden="true">
+                <span class="marquee-item">Rust</span><span class="marquee-item">Tauri</span><span class="marquee-item">JavaScript</span><span class="marquee-item">Node.js</span><span class="marquee-item">Python</span><span class="marquee-item">OpenCV</span><span class="marquee-item">MediaPipe</span><span class="marquee-item">React</span><span class="marquee-item">Preact</span><span class="marquee-item">Supabase</span><span class="marquee-item">WebSockets</span><span class="marquee-item">C/C++</span><span class="marquee-item">Java</span><span class="marquee-item">Bash</span><span class="marquee-item">MySQL</span><span class="marquee-item">Linux</span>
+            </div>
+        </div>
     </div>
 
     <!-- PROJECTS SECTION -->
@@ -333,10 +377,13 @@
 
 <!-- LIGHTBOX MODAL -->
 <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
-    <button class="lightbox-close" onclick="closeLightbox()"><i class="fa-solid fa-xmark"></i></button>
+    <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    <button class="lightbox-nav lightbox-prev" onclick="navigateLightbox(-1)" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+    <button class="lightbox-nav lightbox-next" onclick="navigateLightbox(1)" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
     <div class="lightbox-inner">
         <img src="" alt="" id="lightboxImg">
         <div class="lightbox-caption" id="lightboxCaption"></div>
+        <div class="lightbox-counter" id="lightboxCounter"></div>
     </div>
 </div>
 
@@ -361,6 +408,7 @@
     </div>
 </footer>
 
-<script src="script.js"></script>
+<script src="script.js?v=2.2"></script>
+<script src="fx.js?v=1.0" defer></script>
 </body>
 </html>

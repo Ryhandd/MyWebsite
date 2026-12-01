@@ -30,6 +30,9 @@ const translations = {
         nav_projects:    "Projects",
         nav_gallery:     "Gallery",
         nav_contact:     "Contact",
+        stat_projects:   "Projek",
+        stat_langs:      "Bahasa",
+        stat_art:        "Karya Seni",
     },
     en: {
         proj_omni:       "A modular, Dynamic Island-style desktop widget for Windows: Pomodoro, to-do, clipboard, system monitor, music player, and a file converter in one lightweight overlay.",
@@ -59,6 +62,9 @@ const translations = {
         nav_projects:    "Projects",
         nav_gallery:     "Gallery",
         nav_contact:     "Contact",
+        stat_projects:   "Projects",
+        stat_langs:      "Languages",
+        stat_art:        "Artworks",
     },
     ja: {
         proj_omni:       "Windows向けのDynamic Island風モジュール式デスクトップウィジェット。ポモドーロ、ToDo、クリップボード、システムモニター、音楽プレーヤー、ファイル変換を軽量オーバーレイにまとめています。",
@@ -88,6 +94,9 @@ const translations = {
         nav_projects:    "Projects",
         nav_gallery:     "ギャラリー",
         nav_contact:     "連絡",
+        stat_projects:   "プロジェクト",
+        stat_langs:      "言語",
+        stat_art:        "作品",
     }
 };
 
@@ -284,27 +293,75 @@ const lightbox        = document.getElementById('lightbox');
 const lightboxImg     = document.getElementById('lightboxImg');
 const lightboxCaption = document.getElementById('lightboxCaption');
 
-function openLightbox(el) {
+const galleryItems = Array.from(document.querySelectorAll('.gallery-item'));
+const lightboxCounter = document.getElementById('lightboxCounter');
+let lightboxIndex = 0;
+let lastFocus = null;
+
+function showLightboxItem(i) {
+    lightboxIndex = (i + galleryItems.length) % galleryItems.length;
+    const el      = galleryItems[lightboxIndex];
     const img     = el.querySelector('img');
     const caption = el.querySelector('.gallery-caption');
-
     lightboxImg.src             = img.src;
     lightboxImg.alt             = img.alt;
     lightboxCaption.textContent = caption ? caption.textContent : '';
+    lightboxCounter.textContent = String(lightboxIndex + 1).padStart(2, '0') + ' / ' + String(galleryItems.length).padStart(2, '0');
+}
 
+function openLightbox(el) {
+    lastFocus = document.activeElement;
+    showLightboxItem(galleryItems.indexOf(el));
     lightbox.classList.add('open');
     document.body.style.overflow = 'hidden';
+    lightbox.querySelector('.lightbox-close').focus();
+}
+
+function navigateLightbox(dir) {
+    if (typeof gsap !== 'undefined' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        gsap.to(lightboxImg, { x: -dir * 40, autoAlpha: 0, duration: 0.18, ease: 'power2.in', onComplete: () => {
+            showLightboxItem(lightboxIndex + dir);
+            gsap.fromTo(lightboxImg, { x: dir * 40, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.35, ease: 'power3.out' });
+        }});
+    } else {
+        showLightboxItem(lightboxIndex + dir);
+    }
+}
+
+function hideLightbox() {
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+    if (lastFocus) lastFocus.focus();
 }
 
 function closeLightbox(e) {
     if (e && e.target !== lightbox && !e.target.closest('.lightbox-close')) return;
-    lightbox.classList.remove('open');
-    document.body.style.overflow = '';
+    hideLightbox();
 }
 
+// Keyboard: gallery items act as buttons, arrows navigate the lightbox
+galleryItems.forEach(el => {
+    el.setAttribute('tabindex', '0');
+    el.setAttribute('role', 'button');
+    el.setAttribute('aria-label', 'Open ' + (el.querySelector('.gallery-caption')?.textContent || 'artwork'));
+    el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(el); }
+    });
+});
+
 document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && lightbox.classList.contains('open')) {
-        lightbox.classList.remove('open');
-        document.body.style.overflow = '';
-    }
+    if (!lightbox.classList.contains('open')) return;
+    if (e.key === 'Escape') hideLightbox();
+    else if (e.key === 'ArrowRight') navigateLightbox(1);
+    else if (e.key === 'ArrowLeft') navigateLightbox(-1);
+});
+
+// Touch swipe inside the lightbox
+let touchX = null;
+lightbox.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+lightbox.addEventListener('touchend', (e) => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 50) navigateLightbox(dx < 0 ? 1 : -1);
+    touchX = null;
 });
