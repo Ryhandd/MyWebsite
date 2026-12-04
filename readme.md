@@ -1,76 +1,182 @@
-# ✦ Rayhand N. U. Wumu — Digital Showcase ✦
+# Rayhand N. U. Wumu — Personal Portfolio
 
-[![Vercel Deployment](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=for-the-badge&logo=vercel)](https://rayhand.vercel.app)
-[![Informatics Student](https://img.shields.io/badge/Status-Informatics%20Student-blue?style=for-the-badge)](https://github.com/Ryhandd)
+[![Live Site](https://img.shields.io/badge/Live-rayhand.vercel.app-black?style=for-the-badge&logo=vercel)](https://rayhand.vercel.app)
+[![Status](https://img.shields.io/badge/Status-Informatics%20Student-7eb8d4?style=for-the-badge)](https://github.com/Ryhandd)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![GSAP](https://img.shields.io/badge/GSAP-88CE02?style=for-the-badge&logo=greensock&logoColor=black)
 
-Ini adalah repositori pusat untuk website portofolio pribadi saya. Dibangun dengan fokus pada **performa maksimal, minimalisme, dan estetika modern**. Project ini mencerminkan perjalanan saya sebagai mahasiswa Informatika sekaligus pengembang perangkat lunak.
+Repositori website portofolio pribadi saya: satu halaman yang merangkum profil, proyek perangkat lunak, dan karya visual. Website ini dibangun tanpa framework dan tanpa build step, sehingga bisa dibuka langsung dari file statis dan di-deploy apa adanya.
 
----
-
-## 🚀 Filosofi Teknis
-
-Berbeda dengan kebanyakan portofolio modern yang menggunakan framework berat, website ini dibangun menggunakan **"The Holy Trinity"** pengembangan web tanpa tambahan eksternal:
-
-- **Murni HTML5 & CSS3:** Mengoptimalkan rendering halaman dan SEO.
-- **Vanilla JavaScript:** Logika fungsional tanpa overhead dari library pihak ketiga.
-- **Ultra Lightweight:** Performa super ringan yang dapat dimuat secara instan di perangkat apapun.
+**Live:** [rayhand.vercel.app](https://rayhand.vercel.app)
 
 ---
 
-## ✨ Fitur & Integrasi
+## Daftar Isi
 
-### 🎵 Custom Music Player
-Pemutar musik interaktif yang terintegrasi langsung di homepage. Dilengkapi dengan:
-- Animasi piringan hitam (*disc*) yang responsif terhadap status lagu.
-- Waveform visualizer sederhana, kontrol volume presisi, dan **tombol unduh musik (MP3)** secara lokal.
-
-### 🌐 Multi-Language Support (i18n)
-Dukungan multibahasa secara dinamis tanpa perlu me-reload halaman:
-- Mendukung **Bahasa Indonesia (ID)**, **Inggris (EN)**, dan **Jepang (JP)**.
-- Mesin penerjemah ringan yang dikelola di sisi klien (*client-side*) menggunakan Vanilla JS.
-
-### 📁 Proyek Unggulan & Aksi Instan
-Daftar proyek yang dikurasi secara dinamis dengan aksi interaktif langsung pada kartu proyek:
-- **Direct Play:** Mainkan game arcade **SpaceDodge** langsung di browser.
-- **Direct Chat:** Hubungi dan uji coba automasi bot **RyzuBot** di WhatsApp secara instan.
-- **Open Live Demo:** Buka website chat real-time **RoomChat** berbasis WebSockets dalam satu klik.
-- Eksplorasi repositori proyek lainnya seperti deteksi berbasis **SensorKamera**.
-
-### 🎨 Creative Side Quest
-Eksplorasi visual interaktif menggunakan lightbox modal untuk menampilkan karya non-teknis:
-- **Digital Art & Analog Sketches:** Menampilkan coretan tangan dan ilustrasi kreatif sebagai ruang ekspresi bebas.
+- [Isi Website](#isi-website)
+- [Fitur](#fitur)
+- [Proyek yang Ditampilkan](#proyek-yang-ditampilkan)
+- [Tech Stack](#tech-stack)
+- [Struktur Proyek](#struktur-proyek)
+- [Menjalankan Secara Lokal](#menjalankan-secara-lokal)
+- [Mengubah Konten](#mengubah-konten)
+- [Deployment](#deployment)
+- [Kontak](#kontak)
 
 ---
 
-## 🛠️ Stack & Resource
+## Isi Website
+
+Halaman dibagi menjadi beberapa bagian, berurutan dari atas ke bawah:
+
+| Bagian | Isi |
+|---|---|
+| **Navbar** | Navigasi ke About, Projects, dan Gallery, plus tombol Contact (WhatsApp). Di layar kecil berubah menjadi menu hamburger. |
+| **About** | Foto profil, nama, peran yang berganti otomatis (efek mengetik), bio, tautan GitHub/Instagram/WhatsApp, statistik singkat, dan daftar teknologi utama. |
+| **Music Player** | Pemutar lagu *Summertime* (My Chemical Romance) lengkap dengan kontrol dan visualizer. |
+| **Tech Marquee** | Pita teknologi yang berjalan terus: Rust, Tauri, JavaScript, Node.js, Python, OpenCV, MediaPipe, React, Preact, Supabase, WebSockets, C/C++, Java, Bash, MySQL, Linux. |
+| **Featured Projects** | Enam proyek unggulan, dengan OmniWidget sebagai flagship. |
+| **Mini Projects / Archive** | Bot automasi dan eksperimen awal. |
+| **Creative Gallery** | Delapan sketsa/ilustrasi tangan dalam layout masonry. |
+| **Footer** | Nama, hak cipta, dan tautan sosial. |
+
+---
+
+## Fitur
+
+### Interaksi & Animasi
+- **Intro loader** dengan hitungan 000–100, lalu nama muncul per huruf dan elemen About masuk berurutan.
+- **Latar ambient**: jaringan partikel yang bereaksi terhadap kursor, ditambah gradien cahaya yang bergerak pelan.
+- **Kursor kustom** (desktop): lingkaran pengikut yang membesar di atas elemen interaktif dan menampilkan label "VIEW" di galeri.
+- **Kartu proyek 3D**: kartu miring mengikuti posisi kursor dengan efek sorotan; kartu flagship memiliki garis cahaya berputar.
+- **Tombol magnetik** pada tombol kontak, sosial, dan play.
+- **Scroll reveal**: kartu dan galeri muncul bertahap saat di-scroll, judul bagian mendapat garis bawah animasi, dan label bagian memakai efek *text scramble*.
+- **Indikator navbar** yang bergeser mengikuti menu aktif, serta progress bar scroll di bagian atas layar.
+- **Statistik animasi**: angka Projects, Languages, dan Artworks menghitung naik saat halaman dibuka.
+- **Efek klik** berupa percikan ✦ kecil.
+
+### Music Player
+- Play/pause, mundur/maju 10 detik, seek lewat progress bar, dan pengaturan volume.
+- Piringan berputar saat lagu diputar.
+- **Visualizer real-time** berbasis Web Audio API: bar mengikuti frekuensi lagu dan piringan berpendar mengikuti bass. Saat dibuka lewat `file://`, visualizer otomatis kembali ke animasi CSS.
+- Tombol unduh MP3.
+
+### Multi-Bahasa (i18n)
+- Tiga bahasa: **Indonesia (ID)**, **Inggris (EN)**, dan **Jepang (JP)**, berganti tanpa reload.
+- Bio, deskripsi proyek, label bagian, statistik, dan footer ikut diterjemahkan.
+- Mode Jepang memakai font Noto Sans JP agar teks terbaca dengan baik.
+
+### Galeri & Lightbox
+- Layout masonry responsif (3 kolom di desktop, 2 di tablet, 1 di ponsel kecil).
+- Lightbox dengan tombol sebelumnya/berikutnya, penomoran (`01 / 08`), navigasi panah keyboard, tutup dengan `Esc`, dan swipe di perangkat sentuh.
+- Efek parallax ringan pada gambar saat di-hover.
+
+### Aksesibilitas & Ketahanan
+- Menghormati `prefers-reduced-motion`: semua animasi dimatikan untuk pengunjung yang mengaktifkannya.
+- Item galeri bisa difokus dan dibuka dengan keyboard (`Tab` + `Enter`), dan fokus dikembalikan setelah lightbox ditutup.
+- Fokus terlihat (*focus-visible*) pada tombol dan tautan, serta `aria-label` pada tombol ikon.
+- Jika GSAP gagal dimuat, website tetap tampil lengkap tanpa animasi. Loader juga hilang sendiri setelah 6 detik sebagai pengaman.
+- Kursor kustom dan efek tilt hanya aktif pada perangkat dengan mouse.
+
+---
+
+## Proyek yang Ditampilkan
+
+### Featured Projects
+
+| Proyek | Kategori | Deskripsi | Teknologi | Tautan |
+|---|---|---|---|---|
+| **OmniWidget** | Flagship · Desktop | Widget desktop modular gaya Dynamic Island untuk Windows: Pomodoro, to-do, clipboard, monitor sistem, pemutar musik, dan converter file. | Tauri, Rust, Preact | [Download](https://github.com/Ryhandd/OmniWidget/releases/latest) · [GitHub](https://github.com/Ryhandd/OmniWidget) |
+| **SensorKamera** | Computer Vision | Suite pengolahan citra: hand tracking real-time, pembacaan bahasa isyarat SIBI A–Z, deteksi emosi, dan pengenalan wajah LBPH. | Python, OpenCV, MediaPipe | [GitHub](https://github.com/Ryhandd/SensorKamera) |
+| **RyCode** | Desktop App | Editor kode ringan dengan file explorer, tabbed editor, quick open, dan terminal lokal. | Tauri v2, Rust, CodeMirror 6 | [Download](https://github.com/Ryhandd/RyCode/releases/latest) · [GitHub](https://github.com/Ryhandd/RyCode) |
+| **R-Play** | Terminal App | Pemutar musik offline berbasis TUI: MP3, WAV, OGG, FLAC, pencarian playlist, shuffle, dan repeat. | Rust, lofty | [Download](https://github.com/Ryhandd/R-Play/releases/latest) · [GitHub](https://github.com/Ryhandd/R-Play) |
+| **SSH-Remote-Access** | Security · Android | Modul root Magisk/KernelSU/APatch (arm64) yang menjalankan Dropbear SSH key-only, dibatasi iptables ke interface VPN (Tailscale/WireGuard). | Shell, Dropbear SSH, iptables | [Download](https://github.com/Ryhandd/SSH-Remote-Access/releases/latest) · [GitHub](https://github.com/Ryhandd/SSH-Remote-Access) |
+| **ryzu-prompt** | AI Skill | Skill AI pribadi yang aktif otomatis: UI web, penulisan akademik, OpenGL, Cisco Packet Tracer, Linux, AI/ML, DevOps, dan keamanan, dengan pemakaian token yang hemat. | Prompt, Python | [GitHub](https://github.com/Ryhandd/ryzu-prompt) |
+
+### Mini Projects / Archive
+
+| Proyek | Kategori | Deskripsi | Teknologi | Tautan |
+|---|---|---|---|---|
+| **RyzuBot** | Automation · Online | Bot WhatsApp serbaguna dengan fitur lengkap. | JavaScript | [Chat](https://wa.me/628998821419) · [GitHub](https://github.com/Ryhandd/RyzuBot) |
+| **RyzuBotz** | Automation · Online | Bot Discord dengan pemutar musik dan perintah pencarian anime/media. | JavaScript | [GitHub](https://github.com/Ryhandd/RyzuBotz) |
+| **SpaceDodge** | Game | Game arcade sederhana dengan kontrol yang adiktif. | JavaScript | [Play](https://space-dodge-theta.vercel.app/) · [GitHub](https://github.com/Ryhandd/SpaceDodge) |
+
+---
+
+## Tech Stack
 
 | Komponen | Teknologi |
 |---|---|
-| **Core** | HTML5, CSS3, Vanilla JavaScript |
-| **Fonts** | DM Serif Display, DM Mono, Outfit |
-| **Icons** | Font Awesome 6 |
-| **Deployment** | Vercel |
+| **Markup & Style** | HTML5, CSS3 (custom properties, grid, `@property`) |
+| **Logika** | Vanilla JavaScript (tanpa framework) |
+| **Animasi** | GSAP 3 + ScrollTrigger (CDN), Canvas 2D |
+| **Audio** | HTML5 Audio, Web Audio API |
+| **Font** | DM Serif Display, DM Mono, Outfit, Noto Sans JP (Google Fonts) |
+| **Ikon** | Font Awesome 6 |
+| **Hosting** | Vercel |
+
+GSAP adalah satu-satunya library JavaScript yang dipakai, dan hanya untuk animasi. Seluruh logika lain (i18n, music player, lightbox, navigasi) ditulis dengan JavaScript murni.
 
 ---
 
-## 📁 Highlight Project
+## Struktur Proyek
 
-| Nama Proyek | Kategori | Deskripsi Singkat | Aksi / Interaksi |
-|---|---|---|---|
-| **RyzuBot** | Automation | Bot WhatsApp multifungsi dengan performa tinggi. | **Direct Chat** (Hubungkan ke WhatsApp) |
-| **RoomChat** | Web App | Ruang obrolan real-time berbasis room dan WebSockets. | **Live Demo** (Akses Website) |
-| **SensorKamera** | Computer Vision | Implementasi deteksi sensor kamera menggunakan Python. | Repositori GitHub |
-| **SpaceDodge** | Game Dev | Game arcade sederhana dengan kontrol yang adiktif. | **Direct Play** (Mainkan Langsung) |
+```
+.
+├── index.html       # Struktur halaman dan seluruh konten
+├── style.css        # Tema dasar, layout, dan komponen
+├── fx.css           # Gaya untuk animasi dan efek interaktif
+├── script.js        # i18n, navbar, music player, lightbox
+├── fx.js            # Loader, partikel, kursor, tilt, scroll reveal, visualizer
+├── Summertime.mp3   # Lagu untuk music player
+└── README.md
+```
 
 ---
 
-## 📬 Mari Terhubung
+## Menjalankan Secara Lokal
 
-Saya selalu terbuka untuk kolaborasi proyek atau sekadar diskusi teknis mengenai *web development* atau *automation & computer vision*.
+Tidak ada dependensi yang perlu di-install. Clone repositori, lalu jalankan server statis apa saja:
+
+```bash
+git clone https://github.com/Ryhandd/<nama-repo>.git
+cd <nama-repo>
+python -m http.server 5500
+```
+
+Buka `http://localhost:5500`. Membuka `index.html` langsung juga bisa, tetapi visualizer audio hanya aktif saat halaman disajikan lewat `http(s)`.
+
+---
+
+## Mengubah Konten
+
+| Yang ingin diubah | Lokasi |
+|---|---|
+| Teks bio, deskripsi proyek, label bagian | Objek `translations` di `script.js` (isi ketiga bahasa: `id`, `en`, `ja`) |
+| Menambah kartu proyek | Salin satu `<article class="project-card">` di `index.html`, lalu tambahkan key deskripsinya ke `translations` |
+| Menambah karya galeri | Salin satu `.gallery-item` di `index.html` (gunakan `gallery-tall` atau `gallery-wide` untuk ukuran besar) |
+| Angka statistik | Atribut `data-count` pada `.stat-num` di `index.html` |
+| Daftar peran yang diketik | Array `roles` di `fx.js` |
+| Warna tema | Variabel CSS di `:root` pada `style.css` |
+
+---
+
+## Deployment
+
+Website di-deploy ke **Vercel** sebagai situs statis. Setiap push ke branch `main` langsung memicu deployment baru, tanpa konfigurasi build.
+
+---
+
+## Kontak
+
+Saya terbuka untuk kolaborasi proyek dan diskusi seputar web development, automation, dan computer vision.
 
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/Ryhandd)
 [![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=flat-square&logo=instagram&logoColor=white)](https://www.instagram.com/rayhand_wumu)
 [![WhatsApp](https://img.shields.io/badge/WhatsApp-25D366?style=flat-square&logo=whatsapp&logoColor=white)](https://wa.me/628971614687)
 
 ---
-<p align="center">Made with ☕ and Code by <b>Rayhand N. U. Wumu</b></p>
+
+© 2026 Rayhand N. U. Wumu. All rights reserved. Lagu *Summertime* adalah milik My Chemical Romance dan hanya digunakan sebagai bagian dari showcase pribadi.
