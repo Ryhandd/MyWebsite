@@ -4,7 +4,6 @@
 const translations = {
     id: {
         proj_omni:       "Widget desktop modular gaya Dynamic Island untuk Windows: Pomodoro, to-do, clipboard, monitor sistem, pemutar musik, dan converter file dalam satu overlay ringan.",
-        proj_lab:        "Platform latihan Capture The Flag dengan tampilan terminal cyberpunk: 21 tantangan di 7 kategori, leaderboard global, dan sistem rank.",
         bio: "Pengembang Perangkat Lunak yang berfokus pada pembuatan aplikasi web interaktif serta sistem otomatisasi. Menguasai arsitektur real-time dengan JavaScript/Node.js dan automasi dengan Python. Berdedikasi untuk menciptakan kode bersih, efisien, dan berkinerja tinggi yang menggabungkan logika sistem yang rumit dengan interaksi pengguna yang dinamis.",
         skills_core:     "Teknologi Utama",
         download:        "Download",
@@ -18,7 +17,6 @@ const translations = {
         gallery_intro:   "Eksplorasi visual di luar kode — sketsa tangan sebagai ruang ekspresi bebas.",
         proj_ryzu:       "Automasi bot WhatsApp serbaguna dengan performa tinggi dan fitur lengkap.",
         proj_ryzubotz:   "Bot Discord serbaguna dengan pemutar musik premium dan perintah pencarian anime/media.",
-        proj_roomchat:   "Website chatting real-time berbasis room menggunakan WebSockets.",
         proj_prompt:     "Skill AI pribadi yang aktif otomatis di setiap percakapan: UI web premium, penulisan akademik yang manusiawi, OpenGL, Cisco Packet Tracer, Rust/Java/XML, Linux/Kali, AI/ML, data, cloud, DevOps, dan keamanan. Hemat token.",
         proj_sensor:     "Suite pengolahan citra & computer vision Python (OpenCV + MediaPipe): hand tracking real-time, pembacaan bahasa isyarat SIBI A–Z, deteksi emosi, dan pengenalan wajah LBPH.",
         proj_rycode:     "Editor kode desktop ringan berbasis Tauri v2, Rust, dan CodeMirror 6 dengan file explorer, tabbed editor, quick open, dan terminal lokal.",
@@ -36,7 +34,6 @@ const translations = {
     },
     en: {
         proj_omni:       "A modular, Dynamic Island-style desktop widget for Windows: Pomodoro, to-do, clipboard, system monitor, music player, and a file converter in one lightweight overlay.",
-        proj_lab:        "A Capture The Flag training platform with a cyberpunk terminal look: 21 challenges across 7 categories, a global leaderboard, and a rank system.",
         bio: "Software Engineer specializing in building interactive web applications and automation systems. Experienced in real-time architecture using JavaScript/Node.js and automation scripting with Python. Dedicated to writing clean, efficient, and high-performance code that merges complex system logic with dynamic user experiences.",
         skills_core:     "Core Technologies",
         download:        "Download",
@@ -50,7 +47,6 @@ const translations = {
         gallery_intro:   "Visual explorations beyond the code — hand-drawn sketches as a space for free expression.",
         proj_ryzu:       "A versatile, high-performance WhatsApp automation bot with a comprehensive feature set.",
         proj_ryzubotz:   "A versatile Discord bot with premium music playback and anime/media search commands.",
-        proj_roomchat:   "A real-time room-based chat website built with WebSockets.",
         proj_prompt:     "An always-on personal AI skill covering premium web UI, humanized academic writing, OpenGL, Cisco Packet Tracer, Rust/Java/XML, Linux/Kali, AI/ML, data, cloud, DevOps, and security — token-lean by design.",
         proj_sensor:     "A Python computer vision & image processing suite (OpenCV + MediaPipe): real-time hand tracking, SIBI A–Z sign language detection, emotion analysis, and LBPH face recognition.",
         proj_rycode:     "A lightweight desktop code editor built with Tauri v2, Rust, and CodeMirror 6 featuring a file explorer, tabbed editing, quick open, and a local terminal.",
@@ -68,7 +64,6 @@ const translations = {
     },
     ja: {
         proj_omni:       "Windows向けのDynamic Island風モジュール式デスクトップウィジェット。ポモドーロ、ToDo、クリップボード、システムモニター、音楽プレーヤー、ファイル変換を軽量オーバーレイにまとめています。",
-        proj_lab:        "サイバーパンク風ターミナルUIのCTF学習プラットフォーム。7カテゴリ21問の課題、グローバルランキング、ランクシステムを備えています。",
         bio: "インタラクティブなWebアプリケーションや自動化システムの開発に注力するソフトウェアエンジニア。JavaScript/Node.jsを用いたリアルタイム設計やPythonによるスクリプト開発を得意とする。複雑なシステムロジックと動的なユーザー体験を融合させた、クリーンで効率的かつ高性能なコードの作成に尽力している。",
         skills_core:     "主要技術",
         download:        "ダウンロード",
@@ -82,7 +77,6 @@ const translations = {
         gallery_intro:   "コードの外での視覚的な探求 — 手描きによる自由な表現の場。",
         proj_ryzu:       "高パフォーマンスで多機能なWhatsApp自動化ボット。",
         proj_ryzubotz:   "プレミアム音楽再生機能とアニメ・メディア検索コマンドを搭載した多機能Discordボット。",
-        proj_roomchat:   "WebSocketsを使用したリアルタイムのルームベースチャットサービス。",
         proj_prompt:     "すべての会話で自動的に有効になる個人用AIスキル。プレミアムなWeb UI、人間らしい学術文章、OpenGL、Cisco Packet Tracer、Rust/Java/XML、Linux/Kali、AI/ML、データ、クラウド、DevOps、セキュリティをカバー。トークン消費を抑えた設計。",
         proj_sensor:     "Python（OpenCV + MediaPipe）による画像処理・コンピュータビジョンスイート。リアルタイムの手指トラッキング、SIBI手話認識、感情分析、LBPH顔認識に対応。",
         proj_rycode:     "Tauri v2、Rust、CodeMirror 6で構築した軽量コードエディタ。ファイルエクスプローラー、タブ編集、クイックオープン、ローカル端末を搭載。",
