@@ -36,7 +36,7 @@
     nameEl.setAttribute('aria-label', 'Rayhand N. U. Wumu');
 
     /* ---------- Role typewriter ---------- */
-    const roles = ['Software Engineer', 'Rust & Tauri Builder', 'Computer Vision Tinkerer', 'CTF Player', 'Automation Nerd', 'Sketch Artist'];
+    const roles = ['Software Engineer', 'Rust & Tauri Builder', 'Android Developer', 'Root Module Developer', 'Automation Nerd', 'Sketch Artist'];
     const roleEl = $('#roleText');
     if (!reduceMotion) {
         let r = 0, i = roles[0].length, deleting = true;

@@ -4,7 +4,7 @@
 const translations = {
     id: {
         proj_omni:       "Widget desktop modular bergaya Dynamic Island untuk Windows: to-do, pomodoro, clipboard terenkripsi, konverter berkas, kontrol musik, dan lainnya. Dibangun dengan Tauri + Rust.",
-        bio: "Pengembang Perangkat Lunak yang berfokus pada pembuatan aplikasi web interaktif serta sistem otomatisasi. Menguasai arsitektur real-time dengan JavaScript/Node.js dan automasi dengan Python. Berdedikasi untuk menciptakan kode bersih, efisien, dan berkinerja tinggi yang menggabungkan logika sistem yang rumit dengan interaksi pengguna yang dinamis.",
+        bio: "Mahasiswa Informatika yang suka membangun alat untuk masalah sehari-hari. Belakangan ini fokus di Android, dari aplikasi dan widget Kotlin sampai modul root di level kernel. Di luar itu, saya mengembangkan bot WhatsApp dan Discord dengan Node.js, aplikasi desktop dengan Tauri dan Rust, serta game dengan Godot. Yang selalu saya kejar: ringan, cepat, dan benar-benar kepakai.",
         skills_core:     "Teknologi Utama",
         download:        "Download",
         label_portfolio: "portfolio",
@@ -35,7 +35,7 @@ const translations = {
     },
     en: {
         proj_omni:       "A modular, Dynamic Island-style desktop widget for Windows: to-do, Pomodoro, encrypted clipboard, file converter, music controls, and more. Built with Tauri + Rust.",
-        bio: "Software Engineer specializing in building interactive web applications and automation systems. Experienced in real-time architecture using JavaScript/Node.js and automation scripting with Python. Dedicated to writing clean, efficient, and high-performance code that merges complex system logic with dynamic user experiences.",
+        bio: "Informatics student who likes building tools for everyday problems. Lately my focus is Android, from Kotlin apps and widgets to kernel-level root modules. Beyond that, I build WhatsApp and Discord bots with Node.js, desktop apps with Tauri and Rust, and games with Godot. What I always aim for: light, fast, and genuinely useful.",
         skills_core:     "Core Technologies",
         download:        "Download",
         label_portfolio: "portfolio",
@@ -66,7 +66,7 @@ const translations = {
     },
     ja: {
         proj_omni:       "Windows向けのDynamic Island風モジュール式デスクトップウィジェット。ToDo、ポモドーロ、暗号化クリップボード、ファイル変換、音楽コントロールなどを搭載。Tauri + Rust製。",
-        bio: "インタラクティブなWebアプリケーションや自動化システムの開発に注力するソフトウェアエンジニア。JavaScript/Node.jsを用いたリアルタイム設計やPythonによるスクリプト開発を得意とする。複雑なシステムロジックと動的なユーザー体験を融合させた、クリーンで効率的かつ高性能なコードの作成に尽力している。",
+        bio: "日常の課題を解決するツールづくりが好きな情報学専攻の学生。最近はAndroidに注力し、Kotlin製のアプリやウィジェットからカーネルレベルのrootモジュールまで開発している。そのほか、Node.jsによるWhatsApp・Discordボット、TauriとRustによるデスクトップアプリ、Godotによるゲームも制作。目指すのは、軽くて速く、本当に役立つもの。",
         skills_core:     "主要技術",
         download:        "ダウンロード",
         label_portfolio: "ポートフォリオ",
