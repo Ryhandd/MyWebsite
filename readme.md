@@ -37,8 +37,8 @@ Halaman dibagi menjadi beberapa bagian, berurutan dari atas ke bawah:
 | **About** | Foto profil, nama, peran yang berganti otomatis (efek mengetik), bio, tautan GitHub/Instagram/WhatsApp, statistik singkat, dan daftar teknologi utama. |
 | **Music Player** | Pemutar lagu *Summertime* (My Chemical Romance) lengkap dengan kontrol dan visualizer. |
 | **Tech Marquee** | Pita teknologi yang berjalan terus: Rust, Tauri, JavaScript, Node.js, Python, OpenCV, MediaPipe, React, Preact, Supabase, WebSockets, C/C++, Java, Bash, MySQL, Linux. |
-| **Featured Projects** | Enam proyek unggulan, dengan OmniWidget sebagai flagship. |
-| **Mini Projects / Archive** | Bot automasi dan eksperimen awal. |
+| **Featured Projects** | Empat proyek unggulan: Ry-Optimizer, RyzuBot, SearchScreenshot, dan OmniWidget. |
+| **Mini Projects / Archive** | Enam proyek kecil: bot, game, widget Android, editor kode, dan skill AI. |
 | **Creative Gallery** | Delapan sketsa/ilustrasi tangan dalam layout masonry. |
 | **Footer** | Nama, hak cipta, dan tautan sosial. |
 
@@ -50,7 +50,7 @@ Halaman dibagi menjadi beberapa bagian, berurutan dari atas ke bawah:
 - **Intro loader** dengan hitungan 000–100, lalu nama muncul per huruf dan elemen About masuk berurutan.
 - **Latar ambient**: jaringan partikel yang bereaksi terhadap kursor, ditambah gradien cahaya yang bergerak pelan.
 - **Kursor kustom** (desktop): lingkaran pengikut yang membesar di atas elemen interaktif dan menampilkan label "VIEW" di galeri.
-- **Kartu proyek 3D**: kartu miring mengikuti posisi kursor dengan efek sorotan; kartu flagship memiliki garis cahaya berputar.
+- **Kartu proyek 3D**: kartu miring mengikuti posisi kursor dengan efek sorotan; kartu pertama memiliki garis cahaya berputar.
 - **Tombol magnetik** pada tombol kontak, sosial, dan play.
 - **Scroll reveal**: kartu dan galeri muncul bertahap saat di-scroll, judul bagian mendapat garis bawah animasi, dan label bagian memakai efek *text scramble*.
 - **Indikator navbar** yang bergeser mengikuti menu aktif, serta progress bar scroll di bagian atas layar.
@@ -88,18 +88,24 @@ Halaman dibagi menjadi beberapa bagian, berurutan dari atas ke bawah:
 
 | Proyek | Kategori | Deskripsi | Teknologi | Tautan |
 |---|---|---|---|---|
-| **OmniWidget** | Flagship · Desktop | Widget desktop modular gaya Dynamic Island untuk Windows: Pomodoro, to-do, clipboard, monitor sistem, pemutar musik, dan converter file. | Tauri, Rust, Preact | [Download](https://github.com/Ryhandd/OmniWidget/releases/latest) · [GitHub](https://github.com/Ryhandd/OmniWidget) |
-| **SensorKamera** | Computer Vision | Suite pengolahan citra: hand tracking real-time, pembacaan bahasa isyarat SIBI A–Z, deteksi emosi, dan pengenalan wajah LBPH. | Python, OpenCV, MediaPipe | [GitHub](https://github.com/Ryhandd/SensorKamera) |
-| **RyCode** | Desktop App | Editor kode ringan dengan file explorer, tabbed editor, quick open, dan terminal lokal. | Tauri v2, Rust, CodeMirror 6 | [Download](https://github.com/Ryhandd/RyCode/releases/latest) · [GitHub](https://github.com/Ryhandd/RyCode) |
-| **R-Play** | Terminal App | Pemutar musik offline berbasis TUI: MP3, WAV, OGG, FLAC, pencarian playlist, shuffle, dan repeat. | Rust, lofty | [Download](https://github.com/Ryhandd/R-Play/releases/latest) · [GitHub](https://github.com/Ryhandd/R-Play) |
-| **SSH-Remote-Access** | Security · Android | Modul root Magisk/KernelSU/APatch (arm64) yang menjalankan Dropbear SSH key-only, dibatasi iptables ke interface VPN (Tailscale/WireGuard). | Shell, Dropbear SSH, iptables | [Download](https://github.com/Ryhandd/SSH-Remote-Access/releases/latest) · [GitHub](https://github.com/Ryhandd/SSH-Remote-Access) |
-| **ryzu-prompt** | AI Skill | Skill AI pribadi yang aktif otomatis: UI web, penulisan akademik, OpenGL, Cisco Packet Tracer, Linux, AI/ML, DevOps, dan keamanan, dengan pemakaian token yang hemat. | Prompt, Python | [GitHub](https://github.com/Ryhandd/ryzu-prompt) |
+| **Ry-Optimizer** | Android Root | Pembeku aplikasi latar belakang di level kernel, game booster, dan pembersih mendalam untuk Android yang sudah di-root (Magisk, KernelSU, KSU Next, SukiSU, APatch). Dilengkapi aplikasi ringan di layar utama dan WebUI. | Shell | [Download](https://github.com/Ryhandd/Ry-Optimizer/releases/latest) · [GitHub](https://github.com/Ryhandd/Ry-Optimizer) |
+| **RyzuBot** | Automation · Online | Bot WhatsApp multi-fungsi berbasis Baileys: downloader (YouTube, TikTok, IG, FB, Spotify), sticker & audio sticker, AI chat, game, Werewolf, RPG ekonomi, dan admin grup. Sesi tersimpan di MongoDB. | JavaScript, Baileys, MongoDB | [Website](https://ryzubot.vercel.app/) · [GitHub](https://github.com/Ryhandd/RyzuBot) |
+| **SearchScreenshot** | Android App | Cari kata di dalam screenshot, langsung di HP. OCR offline, hasil disorot di gambar, filter transaksi, resi, chat, link, dan tanggal. Kunci sidik jari, scan otomatis, tanpa izin internet. | Kotlin | [Download](https://github.com/Ryhandd/SearchScreenshot/releases/latest) · [GitHub](https://github.com/Ryhandd/SearchScreenshot) |
+| **OmniWidget** | Desktop App | Widget desktop modular bergaya Dynamic Island untuk Windows: to-do, pomodoro, clipboard terenkripsi, konverter berkas, kontrol musik, dan lainnya. Dibangun dengan Tauri + Rust. | Tauri, Rust, Preact | [Download](https://github.com/Ryhandd/OmniWidget/releases/latest) · [GitHub](https://github.com/Ryhandd/OmniWidget) |
 
 ### Mini Projects / Archive
 
 | Proyek | Kategori | Deskripsi | Teknologi | Tautan |
 |---|---|---|---|---|
-| **RyzuBot** | Automation · Online | Bot WhatsApp serbaguna dengan fitur lengkap. | JavaScript | [Chat](https://wa.me/628998821419) · [GitHub](https://github.com/Ryhandd/RyzuBot) |
+| **RyzuBotz** | Automation · Online | Bot Discord dengan pemutar musik dan perintah pencarian anime/media. | JavaScript | [Invite](https://discord.com/oauth2/authorize?client_id=1516151726397325394&permissions=3229696&integration_type=0&scope=bot) · [GitHub](https://github.com/Ryhandd/RyzuBotz) |
+| **AE86City** | Game | Game menyetir Toyota AE86 di kota low-poly untuk Windows, Android, dan iOS. Mesin 4A-GE dengan data asli, transmisi manual atau otomatis, dan kopling yang bisa diinjak sendiri. | Godot 3.5, GDScript | [Download](https://github.com/Ryhandd/AE86City/releases/latest) · [GitHub](https://github.com/Ryhandd/AE86City) |
+| **SpaceDodge** | Game | Game arcade sederhana dengan kontrol yang adiktif. | JavaScript | [Play](https://space-dodge-theta.vercel.app/) · [GitHub](https://github.com/Ryhandd/SpaceDodge) |
+| **KuotaKu** | Android Widget | Widget monitor kuota internet super ringan untuk Android: sisa kuota per SIM dan hitung mundur masa aktif. Lewat USSD & SMS, semua operator, dual SIM, Material You. | Kotlin | [Download](https://github.com/Ryhandd/KuotaKu/releases/latest) · [GitHub](https://github.com/Ryhandd/KuotaKu) |
+| **RyCode** | Desktop App | Editor kode ringan dengan file explorer, tabbed editor, quick open, dan terminal lokal. | Tauri v2, Rust, CodeMirror 6 | [Download](https://github.com/Ryhandd/RyCode/releases/latest) · [GitHub](https://github.com/Ryhandd/RyCode) |
+| **3d-animation** | AI Skill | Claude skill untuk membuat video animasi cerita: tokoh boneka kertas ber-outline tinta di dunia 3D, lengkap dengan naskah, kamera, dan suara, sampai jadi MP4 vertikal siap upload. | Python, three.js | [GitHub](https://github.com/Ryhandd/3d-animation) |
+
+---|---|---|---|---|
+| **RyzuBot** | Automation · Online | Bot WhatsApp serbaguna dengan fitur lengkap. | JavaScript | [Website](https://ryzubot.vercel.app/) · [GitHub](https://github.com/Ryhandd/RyzuBot) |
 | **RyzuBotz** | Automation · Online | Bot Discord dengan pemutar musik dan perintah pencarian anime/media. | JavaScript | [GitHub](https://github.com/Ryhandd/RyzuBotz) |
 | **SpaceDodge** | Game | Game arcade sederhana dengan kontrol yang adiktif. | JavaScript | [Play](https://space-dodge-theta.vercel.app/) · [GitHub](https://github.com/Ryhandd/SpaceDodge) |
 
@@ -141,8 +147,8 @@ GSAP adalah satu-satunya library JavaScript yang dipakai, dan hanya untuk animas
 Tidak ada dependensi yang perlu di-install. Clone repositori, lalu jalankan server statis apa saja:
 
 ```bash
-git clone https://github.com/Ryhandd/<nama-repo>.git
-cd <nama-repo>
+git clone https://github.com/Ryhandd/MyWebsite.git
+cd MyWebsite
 python -m http.server 5500
 ```
 

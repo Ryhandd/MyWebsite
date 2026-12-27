@@ -253,3 +253,6 @@ h1.bio-name { font-weight: 400; }
     .preloader { display: none; }
     .bio-name:hover .char { animation: none; }
 }
+
+/* ---------- Featured projects: 4 cards as an even 2x2 ---------- */
+.featured-grid .project-card.featured { grid-column: auto; }
