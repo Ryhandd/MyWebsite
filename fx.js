@@ -33,7 +33,7 @@
             } else if (child.nodeType === 1) split(child);
         });
     })(nameEl);
-    nameEl.setAttribute('aria-label', 'Rayhand N. U. Wumu');
+    nameEl.setAttribute('aria-label', 'Reynhard Sinaga');
 
     /* ---------- Role typewriter ---------- */
     const roles = ['Software Engineer', 'Rust & Tauri Builder', 'Android Developer', 'Root Module Developer', 'Automation Nerd', 'Sketch Artist'];
